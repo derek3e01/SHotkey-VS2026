@@ -79,7 +79,7 @@ namespace MMLib.SHotkey
             {
                 if (this.SearchByShortcut)
                 {                    
-                    ret =  command.Shortcut.Equals(this.SearchingString, StringComparison.InvariantCultureIgnoreCase);
+                    ret = command.Shortcut.Equals(this.SearchingString, StringComparison.OrdinalIgnoreCase);
                 }
                 else
                 {
