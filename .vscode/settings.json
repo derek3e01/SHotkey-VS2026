@@ -1,0 +1,4 @@
+{
+	"dotnet.defaultSolution": "SHotkey.sln",
+	"specstory.cloudSync.enabled": "never"
+}
