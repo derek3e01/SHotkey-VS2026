@@ -2,7 +2,7 @@
 
 SHotkey is a free Visual Studio extension that makes it easy to find commands and discover their keyboard shortcuts. Search by command name, or switch to shortcut mode and press the key combination you are looking for.
 
-This repository contains the Visual Studio 2026-compatible version of SHotkey. The extension targets Visual Studio 18.0 and later (including 64-bit Community, Professional, and Enterprise editions).
+This repository contains the Visual Studio 2026-compatible version of SHotkey. The extension targets Visual Studio 18.0 and later on Windows, including 64-bit Community, Professional, and Enterprise editions.
 
 ![SHotkey search window](Screenshot_1.png)
 
@@ -19,9 +19,12 @@ This repository contains the Visual Studio 2026-compatible version of SHotkey. T
 
 ### Open the search window
 
-Use the extension command **Tools > Search shortcut**, or assign and use a command shortcut through **Tools > Options > Environment > Keyboard**.
+| View | Menu | Default shortcut |
+| --- | --- | --- |
+| Search dialog | **Tools > Search shortcut** | `Ctrl+T`, then `F` |
+| Tool window | **View > Other Windows > Searching keyboard shortcuts** | `Ctrl+T`, then `Ctrl+F` |
 
-The repository also exposes **View > Other Windows > Searching keyboard shortcuts** as a tool-window command.
+These are two-key sequences: release the first combination before pressing the second. Existing Visual Studio keyboard mappings may conflict with the defaults; use the menu or adjust the binding in **Tools > Options > Environment > Keyboard** if needed.
 
 ### Search by command name
 
@@ -29,12 +32,16 @@ The repository also exposes **View > Other Windows > Searching keyboard shortcut
 2. Type all or part of a command name.
 3. Use a regular expression for more flexible matching, such as `build|debug` or `^View\.`.
 
+Name searches are case-insensitive.
+
 ### Search by shortcut
 
 1. Select **Search by shortcut**.
 2. Press the key or modifier combination you want to find.
 
-The shortcut field captures modifiers such as Ctrl, Alt, and Shift. Toggle back to name search with the checkbox in the toolbar.
+The shortcut field captures modifiers such as Ctrl, Alt, and Shift. Matching is case-insensitive and requires the complete shortcut; press both parts of a chord in sequence. Toggle back to name search with the checkbox in the toolbar.
+
+Results show commands that have keyboard bindings. Select a result to see its command name, shortcut, and scope below the list. A binding can be used in a particular scope rather than everywhere.
 
 ### Keyboard tips
 
@@ -50,19 +57,18 @@ This version is updated to work with **Visual Studio 2026** (`18.x` and later). 
 
 ## Installation
 
-Install the published extension from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Mino.SHotkey), then restart Visual Studio if prompted.
-
 To build and run locally:
 
 1. Install Visual Studio 2026 with the Visual Studio extension development workload.
 2. Open `SHotkey.sln`.
 3. Build the solution.
-4. Start the project to launch a Visual Studio experimental instance.
+4. Start the project to launch a Visual Studio experimental instance, or install the generated VSIX package and restart Visual Studio if prompted.
 
-The repository includes the Unity and CommonServiceLocator assemblies needed by the project under `packages/`.
+The project uses NuGet packages listed in `packages.config`. The repository includes the Unity and CommonServiceLocator assemblies needed by the project under `packages/`.
 
 ## Credits
 
-SHotkey was originally created by **Miňo Martiniak** (@[Burgyn](https://github.com/Burgyn)) and published under the **MMLib** publisher name. The original project is [Burgyn/SHotkey](https://github.com/Burgyn/SHotkey).
+SHotkey was originally created by **Miňo Martiniak** (@[Burgyn](https://github.com/Burgyn)) and published under the **MMLib** publisher name. The original project is [Burgyn/SHotkey](https://github.com/Burgyn/SHotkey). The [Visual Studio Marketplace listing](https://marketplace.visualstudio.com/items?itemName=Mino.SHotkey) is for the original release, not necessarily this Visual Studio 2026 update.
 
 This Visual Studio 2026 update is maintained in [derek3e01/SHotkey-VS2026](https://github.com/derek3e01/SHotkey-VS2026).
+
