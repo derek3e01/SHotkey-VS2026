@@ -64,7 +64,9 @@ To build and run locally:
 3. Build the solution.
 4. Start the project to launch a Visual Studio experimental instance, or install the generated VSIX package and restart Visual Studio if prompted.
 
-The project uses NuGet packages listed in `packages.config`. The repository includes the Unity and CommonServiceLocator assemblies needed by the project under `packages/`.
+The project uses NuGet packages listed in `packages.config` and a build-time analyzer PackageReference; restore packages before building. The repository includes the Unity and CommonServiceLocator assemblies needed by the project under `packages/`.
+
+VS Code can evaluate the solution without the Visual Studio SDK targets. Its design-time build locates Visual Studio 2026 reference assemblies using `vswhere` or the default installation directories; if discovery fails, set the `VSInstallDir` environment variable to the Visual Studio installation directory before starting VS Code. Building and packaging the extension still requires the full .NET Framework MSBuild supplied by Visual Studio 2026 with the extension development workload; `dotnet build` is not supported for this classic VSIX project.
 
 ## Credits
 
