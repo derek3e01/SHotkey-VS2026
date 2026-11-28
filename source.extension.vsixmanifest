@@ -12,26 +12,19 @@ You can search by command name or shortcut.
     <Tags>Shortcuts, Hotkey, keboard shortcut, searching shortcut</Tags>
   </Metadata>
   <Installation InstalledByMsi="false" AllUsers="true">
-    <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="11.0" />
-    <InstallationTarget Version="11.0" Id="Microsoft.VisualStudio.Premium" />
-    <InstallationTarget Version="11.0" Id="Microsoft.VisualStudio.Ultimate" />
-    <InstallationTarget Version="11.0" Id="Microsoft.VisualStudio.IntegratedShell" />
-    <InstallationTarget Version="11.0" Id="Microsoft.VisualStudio.VSLS" />
-
-    <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="12.0" />
-    <InstallationTarget Version="12.0" Id="Microsoft.VisualStudio.Premium" />
-    <InstallationTarget Version="12.0" Id="Microsoft.VisualStudio.Ultimate" />
-    <InstallationTarget Version="12.0" Id="Microsoft.VisualStudio.IntegratedShell" />
-    <InstallationTarget Version="12.0" Id="Microsoft.VisualStudio.VSLS" />
-
-    <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="14.0" />
-    <InstallationTarget Version="14.0" Id="Microsoft.VisualStudio.Ultimate" />
-    <InstallationTarget Version="14.0" Id="Microsoft.VisualStudio.Community" />
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0,)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="[18.0,)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Enterprise" Version="[18.0,)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
   </Installation>
-  <Dependencies>
-    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual" Version="4.5" />
-    <Dependency Id="Microsoft.VisualStudio.MPF.11.0" DisplayName="Visual Studio MPF 11.0" d:Source="Installed" Version="11.0" />
-  </Dependencies>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[18.0,)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
   <Assets>
     <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
   </Assets>
