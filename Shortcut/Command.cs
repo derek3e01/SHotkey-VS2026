@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Globalization;
 
-namespace SearchingKeyboardShortcut
+namespace MMLib.SHotkey
 {
     public class VSCommand
     {
@@ -12,11 +8,11 @@ namespace SearchingKeyboardShortcut
 
         public string Shortcut { get; set; }
 
-        public string Type { get; set; }
+        public string Scope { get; set; }
 
         public override string ToString()
         {
-            return string.Format("{0} - {1}; {2}", this.Name, this.Shortcut, this.Type);
+            return string.Format(CultureInfo.CurrentCulture, "{0} - {1}; {2}", this.Name, this.Shortcut, this.Scope);
         }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using EnvDTE;
-using SearchingKeyboardShortcut;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -10,7 +9,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Data;
 
-namespace MMLib.SHotkey.ViewModel
+namespace MMLib.SHotkey
 {
     public class ShortcutViewModel : NotificationObject
     {
@@ -26,9 +25,9 @@ namespace MMLib.SHotkey.ViewModel
         #endregion
 
 
-        public ShortcutViewModel(EnvDTE80.DTE2 dte)
+        public ShortcutViewModel(EnvDTE80.DTE2 applicationObject)
         {
-            _applicationObject = dte;
+            _applicationObject = applicationObject;
         }
 
         /// <summary>
@@ -42,7 +41,11 @@ namespace MMLib.SHotkey.ViewModel
             }
             set
             {
-                SetPropertyValue<bool>(() => SearchByShortcut, ref _searchByShortcut, value);
+                if (_searchByShortcut != value)
+                {
+                    _searchByShortcut = value;
+                    OnPropertyChanged(nameof(SearchByShortcut));
+                }
             }
         }
 
@@ -58,7 +61,11 @@ namespace MMLib.SHotkey.ViewModel
             set
             {
                 _searchPattern = new Regex(value, RegexOptions.IgnoreCase);
-                SetPropertyValue<string>(() => SearchingString, ref _searchingString, value);
+                if (_searchingString != value)
+                {
+                    _searchingString = value;
+                    OnPropertyChanged(nameof(SearchingString));
+                }
                 _commandsView.Refresh();
             }
         }
@@ -122,11 +129,12 @@ namespace MMLib.SHotkey.ViewModel
 
                     foreach (string shortcut in shortcuts)
                     {
+                        int separatorIndex = shortcut.IndexOf("::", StringComparison.Ordinal);
                         ret.Add(new VSCommand()
                         {
                             Name = command.Name,
-                            Shortcut = shortcut.IndexOf("::") > 0 ? shortcut.Substring(shortcut.IndexOf("::") + 2) : shortcut,
-                            Type = shortcut.IndexOf("::") > 0 ? shortcut.Substring(0, shortcut.IndexOf("::")) : string.Empty
+                            Shortcut = separatorIndex > 0 ? shortcut.Substring(separatorIndex + 2) : shortcut,
+                            Scope = separatorIndex > 0 ? shortcut.Substring(0, separatorIndex) : string.Empty
                         });
                     }
                 }

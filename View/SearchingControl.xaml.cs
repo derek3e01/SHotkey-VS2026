@@ -1,7 +1,6 @@
 ﻿using EnvDTE80;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
-using SearchingKeyboardShortcut;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,14 +22,14 @@ namespace MMLib.SHotkey
     /// </summary>
     public partial class SearchingControl : UserControl
     {
-        private HotKeyEditorHelper _hotKeyEditor = new HotKeyEditorHelper();
-        private ViewModel.ShortcutViewModel _dataContext;
+        private HotkeyEditorHelper _hotKeyEditor = new HotkeyEditorHelper();
+        private ShortcutViewModel _dataContext;
 
         public SearchingControl()
         {
             InitializeComponent();
             DTE2 dte = ServiceProvider.GlobalProvider.GetService(typeof(SDTE)) as DTE2;
-            _dataContext = new ViewModel.ShortcutViewModel(dte);
+            _dataContext = new ShortcutViewModel(dte);
             this.DataContext = _dataContext;
         }
 
@@ -54,16 +53,16 @@ namespace MMLib.SHotkey
         {
             if (chkSearchByShortcut.IsChecked.Value)
             {
-                checkText.Text = "Search by shortcut";
-                chkSearchByShortcut.ToolTip = "Switch to search by name";
+                checkText.Text = MMLib.SHotkey.Resources.SearchByShortcut;
+                chkSearchByShortcut.ToolTip = MMLib.SHotkey.Resources.SwitchToSearchByName;
                 _hotKeyEditor.Attach(txtSearch);
                 checkedImg.Visibility = System.Windows.Visibility.Visible;
                 uncheckedImg.Visibility = System.Windows.Visibility.Collapsed;
             }
             else
             {
-                checkText.Text = "Search by name";
-                chkSearchByShortcut.ToolTip = "Switch to search by shortcut";
+                checkText.Text = MMLib.SHotkey.Resources.SearchByName;
+                chkSearchByShortcut.ToolTip = MMLib.SHotkey.Resources.SwitchToSearchByShortcut;
                 _hotKeyEditor.Detach(txtSearch);
                 checkedImg.Visibility = System.Windows.Visibility.Collapsed;
                 uncheckedImg.Visibility = System.Windows.Visibility.Visible;

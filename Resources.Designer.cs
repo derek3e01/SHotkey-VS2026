@@ -79,6 +79,26 @@ namespace MMLib.SHotkey {
             }
         }
         
+        internal static string SearchByName {
+            get { return ResourceManager.GetString("SearchByName", resourceCulture); }
+        }
+
+        internal static string SearchByShortcut {
+            get { return ResourceManager.GetString("SearchByShortcut", resourceCulture); }
+        }
+
+        internal static string SwitchToSearchByName {
+            get { return ResourceManager.GetString("SwitchToSearchByName", resourceCulture); }
+        }
+
+        internal static string SwitchToSearchByShortcut {
+            get { return ResourceManager.GetString("SwitchToSearchByShortcut", resourceCulture); }
+        }
+
+        internal static string ShortcutSeparator {
+            get { return ResourceManager.GetString("ShortcutSeparator", resourceCulture); }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Searching keyboard shortcuts.
         /// </summary>

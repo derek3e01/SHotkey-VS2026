@@ -240,7 +240,7 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch">
                     <Image x:Name="checkedImg" Source="/SHotkey;component/Resources/KeyList.png" Width="20" Height="20" />
                     <Image x:Name="uncheckedImg" Source="/SHotkey;component/Resources/List.png" Width="20" Height="20" />
-                    <TextBlock x:Name="checkText" Text="Search by name" Margin="2,0" Foreground="{DynamicResource VsBrush.ButtonText}" />
+                    <TextBlock x:Name="checkText" Margin="2,0" Foreground="{DynamicResource VsBrush.ButtonText}" />
                 </StackPanel>
             </CheckBox>
             <Button Click="Button_Click" ToolTip="Open keyboard settings.">

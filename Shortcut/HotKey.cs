@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Globalization;
 using System.Windows.Input;
 
-namespace SearchingKeyboardShortcut
+namespace MMLib.SHotkey
 {
-    public class HotKey
+    internal class Hotkey
     {
         public bool Ctrl { get; set; }
 
@@ -19,10 +15,10 @@ namespace SearchingKeyboardShortcut
 
         public override string ToString()
         {
-            return string.Format("{0}{1}{2}{3}", (Ctrl ? "Ctrl+" : ""), (Shift ? "Shift+" : ""), (Alt ? "Alt+" : ""), KeyToString(Key));
+            return string.Format(CultureInfo.InvariantCulture, "{0}{1}{2}{3}", (Ctrl ? "Ctrl+" : ""), (Shift ? "Shift+" : ""), (Alt ? "Alt+" : ""), KeyToString(Key));
         }
 
-        public string KeyToString(Key key)
+        private static string KeyToString(Key key)
         {
             var ret = key.ToString();
 

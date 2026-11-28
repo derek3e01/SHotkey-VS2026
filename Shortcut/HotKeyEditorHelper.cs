@@ -1,26 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Globalization;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace SearchingKeyboardShortcut
+namespace MMLib.SHotkey
 {
-    public class HotKeyEditorHelper
+    internal class HotkeyEditorHelper
     {
-        private HotKey _lastKey;
+        private Hotkey _lastKey;
         private HashSet<Key> _ignoredKey = new HashSet<Key>() { Key.LeftAlt, Key.RightAlt, Key.LeftCtrl,
             Key.RightCtrl, Key.LeftShift, Key.RightShift, Key.RWin, Key.LWin};
 
         public void Attach(TextBox textBox)
         {
+            if (textBox == null) throw new ArgumentNullException(nameof(textBox));
             textBox.PreviewKeyDown += textBox_PreviewKeyDown;
         }
 
         public void Detach(TextBox textBox)
         {
+            if (textBox == null) throw new ArgumentNullException(nameof(textBox));
             textBox.PreviewKeyDown -= textBox_PreviewKeyDown;
         }
 
@@ -37,15 +37,15 @@ namespace SearchingKeyboardShortcut
                 }
                 else
                 {
-                    var hotKey = new HotKey()
+                    var hotKey = new Hotkey()
                     {
                         Ctrl = ((Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control),
                         Alt = ((Keyboard.Modifiers & ModifierKeys.Alt) == ModifierKeys.Alt),
                         Shift = ((Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift),
                         Key = key
                     };                    
-                    textBox.Text = string.Format("{0}{1}{2}", _lastKey != null ? _lastKey.ToString() : string.Empty,
-                        string.IsNullOrWhiteSpace(textBox.Text) ? string.Empty : ", ", hotKey);
+                    textBox.Text = string.Format(CultureInfo.InvariantCulture, "{0}{1}{2}", _lastKey != null ? _lastKey.ToString() : string.Empty,
+                        string.IsNullOrWhiteSpace(textBox.Text) ? string.Empty : Resources.ShortcutSeparator, hotKey);
                     textBox.SelectionStart = textBox.Text.Length;
                     textBox.SelectionLength = 0;
                     if (_lastKey == null)

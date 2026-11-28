@@ -127,4 +127,9 @@
   <data name="ToolWindowTitle" xml:space="preserve">
     <value>Searching keyboard shortcuts</value>
   </data>
+  <data name="SearchByName" xml:space="preserve"><value>Search by name</value></data>
+  <data name="SearchByShortcut" xml:space="preserve"><value>Search by shortcut</value></data>
+  <data name="SwitchToSearchByName" xml:space="preserve"><value>Switch to search by name</value></data>
+  <data name="SwitchToSearchByShortcut" xml:space="preserve"><value>Switch to search by shortcut</value></data>
+  <data name="ShortcutSeparator" xml:space="preserve"><value>, </value><comment>Visual Studio keyboard binding syntax; do not translate.</comment></data>
 </root>
